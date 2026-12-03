@@ -478,7 +478,17 @@ player-figure.painted.onScreen>.modelStrip{animation:kitIdle 2.6s steps(12,end) 
 #copyManager label,#shineTools,#shineHint,#copyMessage{grid-column:1/-1}#shineTools{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 8px}
 #copyManager[hidden],#shineTools[hidden]{display:none}
 @media(max-width:600px){#exchange{padding:12px}.tradeBody{grid-template-columns:1fr;gap:10px;margin:8px 0}.tradeTarget{grid-template-columns:1fr 1fr}.tradeTarget label{align-self:center}.tradeTarget label[for=tradeSearch]{grid-column:1}.tradeTarget #tradeSearch{grid-column:2}.tradeTarget #tradeTarget,#tradePortrait{grid-column:1/-1}.tradeFace{padding:7px 10px}.tradeFace strong{font-size:16px}#tradeList{max-height:28vh;max-height:28dvh}nav:has(#exchangeBtn) button:nth-child(n+4){grid-column:span 2}nav:has(#exchangeBtn) button:nth-child(4){grid-column:span 3}nav:has(#exchangeBtn) button:nth-child(5){grid-column:span 3}}
-</style><main><header><b class="brand">MINEFOOTBALL</b><button id="bgm"></button><button id="sfx"></button></header><nav><button id="homeBtn">开包</button><button id="albumBtn">我的图鉴</button><button id="squadBtn">我的阵容</button><button id="exchangeBtn" aria-haspopup="dialog">球员兑换</button><button id="giftBtn">礼包</button><button id="marketBtn">补给站</button><button id="previewBtn">出场预览</button><button id="rulesBtn">规则</button></nav><section id="home"><div class="center"><div class="arena"><button id="oddsBtn" aria-label="查看所选卡包的抽卡概率" aria-haspopup="dialog" aria-controls="oddsDialog" title="卡包概率">i</button><canvas id="stadium" width="640" height="255" aria-hidden="true"></canvas><small class="kicker">FC 27　·　1,000 名球员</small><h1>MINEFOOTBALL</h1><div class="stage"><button class="pack" id="pouch" aria-label="点击或向右拖动拆包"></button><button id="emptyRack" hidden>暂无卡包 · 前往补给站</button></div></div><div class="level"><b id="lvl"></b><progress id="xp"></progress><span id="xpText"></span></div><div class="btns"><button id="open5" class="primary"></button><button id="open1">揭一张</button></div></div><div id="shelf"><h2>我的卡包</h2><div id="packRow" class="btns"></div></div></section><section id="album" hidden><div class="bar"><h3>我的图鉴</h3><div><b id="collected"></b> · <small id="total"></small></div></div><div class="albumToolbar"><div class="row search"><input id="search" placeholder="搜索姓名或俱乐部" aria-label="搜索球员或俱乐部"><select id="position" aria-label="位置筛选"></select><select id="filterTier" aria-label="稀有度筛选"></select></div><div class="albumOrder"><label for="albumSort">排序</label><select id="albumSort"></select><button id="albumDirection" type="button"></button></div></div><div id="owned" class="grid"></div></section><section id="squad" hidden><div class="bar squadHead"><h2>首发阵容</h2><b id="squadCount"></b><label for="formation">阵型</label><select id="formation"></select></div><div class="squadTools"><button id="mobileBench" type="button">选择球员</button><p id="selection" aria-live="polite"></p></div><div class="squadGrid"><div id="pitch" aria-label="首发球场"></div><div id="benchMount"><div class="benchPane" id="benchPane"><h3>球员名单</h3><input id="benchSearch" aria-label="筛选已拥有球员" placeholder="搜索球员、俱乐部或位置"><div class="benchFilters"><select id="benchTier" aria-label="按稀有度筛选"><option value="">全部稀有度</option></select><select id="benchRole" aria-label="按具体位置筛选"><option value="">全部位置</option></select></div><div id="bench"></div><button id="removePlayer">移出首发</button><p id="squadMsg" role="status"></p></div></div></div><dialog id="teamSheet" aria-labelledby="sheetTitle"><div class="sheetHead"><h3 id="sheetTitle">选择球员</h3><button type="button" id="closeSheet" autofocus>返回</button></div><div id="sheetActions" hidden><button id="moveSlot" type="button">移动站位</button><button id="clearSlot" type="button">移出首发</button></div></dialog></section><div id="notice" class="notice" role="status"></div></main>
+.squadTeamBar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:14px 16px;margin:0 0 14px;background:#173b35;color:#faf4e3;border-radius:12px}
+.teamSelector,.teamRatingPanel{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.teamSelector label,.teamRatingPanel small{font-size:14px}
+.teamSelector select,.teamSelector button{max-width:100%;min-height:40px}.teamSelector button[aria-pressed=true]{background:#f4d694;color:#1c342b}
+#squadShirt{width:28px;height:27px;background:linear-gradient(100deg,var(--trim) 0 20%,var(--shirt) 20% 80%,var(--trim) 80%);clip-path:polygon(28% 1%,39% 4%,49% 14%,61% 4%,72% 1%,99% 23%,85% 46%,74% 38%,74% 98%,26% 98%,26% 38%,15% 46%,1% 23%);}
+.teamRatingPanel{display:grid;grid-template-columns:auto auto;gap:2px 10px}.teamRatingPanel strong{font-size:26px;color:#ffe2a0;line-height:1.1}.teamRatingPanel small{grid-column:1/-1;color:#e0e9d9}
+.reservePanel{margin-top:16px;background:#fffaf0;border:1px solid #c7bda7;border-radius:12px;padding:12px}.reservePanel h3{display:flex;align-items:baseline;gap:9px;margin:0 0 10px}.reservePanel h3 span{font-size:14px;font-weight:500}
+#reserveGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.reserveSlot{min-width:0;min-height:71px;display:grid;align-content:center;justify-items:center;gap:3px;padding:6px 3px;text-align:center}.reserveSlot.empty{background:#f5f3e8;border:1px dashed #a4aa93;color:#3c5145}.reserveSlot.empty b{font-size:20px}.reserveSlot span,.reserveSlot small{font-size:12px}.reserveSlot.filled{background:#e3eddd}.reserveSlot.filled b{font-size:13px;overflow-wrap:anywhere}.reserveSlot player-figure{width:48px;height:58px}
+#reserveDialog{width:min(440px,92vw);max-height:85vh;overflow:auto}#reserveDialog h2{margin-top:0}#reserveDialog label{display:grid;gap:4px;margin:8px 0}#reserveDialog input,#reserveDialog select{width:100%;min-width:0;font-size:16px}#reserveDialog .row{display:flex;gap:7px;flex-wrap:wrap}#reserveHelp{font-size:14px;min-height:1.3em}
+@media(max-width:700px){#reserveGrid{grid-template-columns:repeat(4,minmax(0,1fr))}.squadTeamBar{align-items:flex-start}.teamSelector{flex:1 1 100%}}
+@media(max-width:400px){#reserveGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style><main><header><b class="brand">MINEFOOTBALL</b><button id="bgm"></button><button id="sfx"></button></header><nav><button id="homeBtn">开包</button><button id="albumBtn">我的图鉴</button><button id="squadBtn">我的阵容</button><button id="exchangeBtn" aria-haspopup="dialog">球员兑换</button><button id="giftBtn">礼包</button><button id="marketBtn">补给站</button><button id="previewBtn">出场预览</button><button id="rulesBtn">规则</button></nav><section id="home"><div class="center"><div class="arena"><button id="oddsBtn" aria-label="查看所选卡包的抽卡概率" aria-haspopup="dialog" aria-controls="oddsDialog" title="卡包概率">i</button><canvas id="stadium" width="640" height="255" aria-hidden="true"></canvas><small class="kicker">FC 27　·　1,000 名球员</small><h1>MINEFOOTBALL</h1><div class="stage"><button class="pack" id="pouch" aria-label="点击或向右拖动拆包"></button><button id="emptyRack" hidden>暂无卡包 · 前往补给站</button></div></div><div class="level"><b id="lvl"></b><progress id="xp"></progress><span id="xpText"></span></div><div class="btns"><button id="open5" class="primary"></button><button id="open1">揭一张</button></div></div><div id="shelf"><h2>我的卡包</h2><div id="packRow" class="btns"></div></div></section><section id="album" hidden><div class="bar"><h3>我的图鉴</h3><div><b id="collected"></b> · <small id="total"></small></div></div><div class="albumToolbar"><div class="row search"><input id="search" placeholder="搜索姓名或俱乐部" aria-label="搜索球员或俱乐部"><select id="position" aria-label="位置筛选"></select><select id="filterTier" aria-label="稀有度筛选"></select></div><div class="albumOrder"><label for="albumSort">排序</label><select id="albumSort"></select><button id="albumDirection" type="button"></button></div></div><div id="owned" class="grid"></div></section><section id="squad" hidden><div class="squadTeamBar"><div class="teamSelector"><label for="squadTeam">我的球队</label><select id="squadTeam"><option value="">选择球队</option></select><span id="squadShirt" hidden aria-hidden="true"></span><button id="teamKitButton" type="button" aria-pressed="false" disabled>全队换装</button></div><div class="teamRatingPanel"><span>球队总评分</span><strong id="teamScore">0</strong><small id="scoreTerms"></small></div></div><div class="bar squadHead"><h2>首发阵容</h2><b id="squadCount"></b><label for="formation">阵型</label><select id="formation"></select></div><div class="squadTools"><button id="mobileBench" type="button">选择球员</button><p id="selection" aria-live="polite"></p></div><div class="squadGrid"><div id="pitch" aria-label="首发球场"></div><div id="benchMount"><div class="benchPane" id="benchPane"><h3>球员名单</h3><input id="benchSearch" aria-label="筛选已拥有球员" placeholder="搜索球员、俱乐部或位置"><div class="benchFilters"><select id="benchTier" aria-label="按稀有度筛选"><option value="">全部稀有度</option></select><select id="benchRole" aria-label="按具体位置筛选"><option value="">全部位置</option></select></div><div id="bench"></div><button id="removePlayer">移出首发</button><p id="squadMsg" role="status"></p></div></div></div><section class="reservePanel" aria-label="替补席"><h3>替补席 <span id="reserveCount"></span></h3><div id="reserveGrid"></div></section><dialog id="reserveDialog" aria-labelledby="reserveTitle"><h2 id="reserveTitle"></h2><label>搜索球员<input type="search" id="reserveSearch" placeholder="姓名、俱乐部或位置"></label><label>已拥有球员<select id="reserveSelect"></select></label><p id="reserveHelp" role="status"></p><div class="row"><button type="button" id="assignReserve" class="primary">确认替补</button><button type="button" id="clearReserve">清空席位</button><button type="button" data-close="reserveDialog">返回</button></div></dialog><dialog id="teamSheet" aria-labelledby="sheetTitle"><div class="sheetHead"><h3 id="sheetTitle">选择球员</h3><button type="button" id="closeSheet" autofocus>返回</button></div><div id="sheetActions" hidden><button id="moveSlot" type="button">移动站位</button><button id="clearSlot" type="button">移出首发</button></div></dialog></section><div id="notice" class="notice" role="status"></div></main>
 <dialog id="exchange" aria-labelledby="exchangeTitle">
  <div class="tradeHead"><h2 id="exchangeTitle">球员兑换</h2><button type="button" data-close="exchange">关闭</button></div>
  <div class="tradeBody">
@@ -698,6 +708,7 @@ function removeCopies(materials){
   if(left.length){state.cards[id]=left;state.counts[id]=left.length;continue;}
   delete state.cards[id];delete state.counts[id];
   for(const slot of state.lineup)if(slot?.id===id)slot.id=null;
+  if(Array.isArray(state.reserves))state.reserves=state.reserves.map(reserve=>reserve===id?null:reserve);
   if(picked===id)picked=null;
  }
 }
@@ -807,7 +818,7 @@ function marketUI(){
 }
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const key='peak-xi-fourth',initial=()=>({counts:{},cards:{},featured:{},nextSerial:1,shineVersion:3,totalAcquired:0,goatPackLevels:[],version:10,catalogBuild:1199,levelOffset:0,formation:'4-3-3',bag:packs.map((_,i)=>({0:5,1:1,3:1,8:1,[jumboStart+positionStart+1]:1}[i]||0)),rest:packs.map(()=>[]),pending:packs.map(()=>[]),lineup:[],specialDay:'',xp:0,chest:1,claimed:0,day:'',last:[],music:true,sound:true});
+const key='peak-xi-fourth',initial=()=>({counts:{},cards:{},featured:{},nextSerial:1,shineVersion:3,totalAcquired:0,goatPackLevels:[],version:10,catalogBuild:1199,levelOffset:0,formation:'4-3-3',bag:packs.map((_,i)=>({0:5,1:1,3:1,8:1,[jumboStart+positionStart+1]:1}[i]||0)),rest:packs.map(()=>[]),pending:packs.map(()=>[]),lineup:[],reserves:[],squadTeam:'',unifiedKit:false,specialDay:'',xp:0,chest:1,claimed:0,day:'',last:[],music:true,sound:true});
 let state=initial(),chosen=0,round=[],roundCopies=[],roundIndex=0,roundName='',busy=false,tearing=false,timer,volatile=false,activePlayer;
 function restore(){
  if(volatile)return;
@@ -958,8 +969,74 @@ function initAlbumOrder(){
 const modelSkin=['#f6d7bd','#eac3a4','#d8ac86','#c79670','#b3815e','#996747','#784d36','#573625'];
 const shirtMap=JSON.parse(document.getElementById('shirtData').textContent);
 const goalkeeperKits=JSON.parse(document.getElementById('keeperData').textContent);
+// FIFA men's ranking, 25 November 2026. China is available independently.
+const nationalStrips = [
+ ['西班牙','ESP','c32936 f5cd43 223658'],['阿根廷','ARG','f6f4ed 78b9e0 24313d stripes'],
+ ['法国','FRA','21469c e8ce80 e9edf4'],['英格兰','ENG','faf8f1 273255 263856'],
+ ['葡萄牙','POR','ad2337 32825e 287657'],['巴西','BRA','efcc39 1f8055 245ca1'],
+ ['摩洛哥','MAR','b52535 27805c 26714b'],['比利时','BEL','a32637 edc06d 22272d'],
+ ['荷兰','NED','f17b29 233345 f17b29'],['哥伦比亚','COL','f0ca32 233c73 223d72'],
+ ['德国','GER','f4f2ea 202630 242528'],['瑞士','SUI','cb2e3c f3eeeb d33340'],
+ ['墨西哥','MEX','217750 d34c45 f2ece1'],['意大利','ITA','2060ac f0f1ed f0f1ed'],
+ ['克罗地亚','CRO','f3eee7 ce2833 f1f2ec checks'],['美国','USA','f7f5e8 bb3443 263854'],
+ ['日本','JPN','264998 e9ecf1 263b75'],['塞内加尔','SEN','f6f2e8 278055 f5f2e8'],
+ ['挪威','NOR','b52639 243c65 f0ece4'],['乌拉圭','URU','79bedc 202938 202631'],
+ ['丹麦','DEN','c82937 f9f5e9 c82937'],['奥地利','AUT','c22f3b eeece6 eeece6'],
+ ['伊朗','IRN','eeeae0 b62e3d eeeae0'],['厄瓜多尔','ECU','f1cc36 213761 243960'],
+ ['加拿大','CAN','bf2739 f5f0eb c52834'],['埃及','EGY','c42c3a 242832 eee9df'],
+ ['澳大利亚','AUS','eac13b 216e4d 246d50'],['科特迪瓦','CIV','ec792e f3f2e5 ec792e'],
+ ['尼日利亚','NGA','4ea955 e6efd9 358055'],['韩国','KOR','d54754 283849 242b39'],
+ ['巴拉圭','PAR','f3eee4 c7303c 2f4a83 stripes'],['阿尔及利亚','ALG','f6f3e9 277b53 f5f3e7'],
+ ['土耳其','TUR','f4eee8 c52938 f3ede6 band'],['瑞典','SWE','f4ca3b 2b5d9b 35639c'],
+ ['俄罗斯','RUS','ad2a3b eceee9 f1eee5'],['乌克兰','UKR','f1cc39 3768a8 f0c637'],
+ ['匈牙利','HUN','ad2e3d f1efe5 efede4'],['波兰','POL','f4f0e9 bf2a40 bb2c3b'],
+ ['刚果（金）','COD','67b0d8 cf303d 71b2d5 sash'],['希腊','GRE','f6f5ec 3b62aa efefe8'],
+ ['威尔士','WAL','ba2b39 ecece6 eeece2'],['喀麦隆','CMR','23704a f2ce46 b63239'],
+ ['马里','MLI','ecc43a 3c824c ecc43a'],['苏格兰','SCO','223553 e6e7de 243755'],
+ ['巴拿马','PAN','c72a3f f2eee5 c62d3e'],['塞尔维亚','SRB','ae293a ded0a3 2a3859'],
+ ['斯洛伐克','SVK','263e87 eeece6 253977'],['南非','RSA','edc431 2d7b4a 2b7046'],
+ ['斯洛文尼亚','SVN','f5f3ec 4a9976 f3f3ed'],['委内瑞拉','VEN','832c42 d5c3a0 872b42'],
+ ['中国','CHN','bd2136 e9bf52 bd2437']
+];
+const squadTeams = new Map();
+for(const p of players){
+ if(!p.legacy && Object.hasOwn(leagues,p.league)){
+  squadTeams.set(p.club,{label:p.zh,group:leagues[p.league],strip:shirtMap[p.club],club:p.club});
+ }
+}
+squadTeams.set('SV Elversberg',{label:'埃尔弗斯贝格',group:leagues.BL,strip:'#f0f2ed #262b2a #252927 trim'});
+squadTeams.set('ESTAC Troyes',{label:'特鲁瓦',group:leagues.L1,strip:'#244eab #f5f4ed #214599 trim'});
+for(const [label,code,colors] of nationalStrips){
+ const [shirt,trim,shorts,pattern='trim']=colors.split(' ');
+ squadTeams.set('nt-'+code,{label,code,group:'国家队',strip:'#'+shirt+' #'+trim+' #'+shorts+' '+pattern});
+}
+function setupTeamPicker(){
+ const picker=$('squadTeam');
+ for(const group of [...Object.values(leagues),'国家队']){
+  const options=document.createElement('optgroup');
+  options.label=group==='国家队'?'国家队 · 世界前 50 及中国队':group;
+  const teams=[...squadTeams].filter(([,team])=>team.group===group);
+  if(group!=='国家队')teams.sort((a,b)=>a[1].label.localeCompare(b[1].label,'zh-CN'));
+  for(const [key,team] of teams)options.append(new Option(team.label,key));
+  picker.append(options);
+ }
+}
+
 const modelLooks=new Map();
 function modelLook(p){
+ const team=p.kitTeam&&squadTeams.get(p.kitTeam);
+ if(team){
+  const base=modelLook(by.get(p.id));
+  let [shirt,trim,shorts,pattern]=team.strip.split(' ');
+  if(base.keeper){
+   [shirt,trim,shorts]=goalkeeperKits[team.club]||(['#23784d','#75bc77','#245c48']);
+   // A keeper in a green team's strip needs a contrasting colour.
+   if(!goalkeeperKits[team.club] && parseInt(team.strip.slice(3,5),16)>parseInt(team.strip.slice(1,3),16)+24)
+    [shirt,trim,shorts]=['#ea9d3d','#342f3e','#453347'];
+   pattern='keeper';
+  }
+  return {...base,shirt,trim,shorts,pattern};
+ }
  if(modelLooks.has(p.id))return modelLooks.get(p.id);
  let [shirt,trim,shorts,pattern]=shirtMap[p.club].split(' ');
  const keeper=p.role==='GK',index=cardIndex.get(p.id);
@@ -1197,6 +1274,9 @@ function paintModel(c,p,t,celebration=0,walk=null,showProp=1){
  polygon(k.shirt,cloth,outline);
  c.save();c.clip();c.fillStyle=k.trim;
  if(k.pattern==='stripes'){for(let i=-13;i<=13;i+=8)c.fillRect(topX+i,topY-3,4.1,32)}
+ if(k.pattern==='checks'){
+  for(let y=0;y<6;y++)for(let x=0;x<6;x++)if((x+y)%2===0)c.fillRect(topX-15+x*5,topY-2+y*5,5,5);
+ }
  if(k.pattern==='halves')c.fillRect(topX,topY-3,20,35);
  if(k.pattern==='band'||k.pattern==='cross')c.fillRect(topX-18,topY+10,36,5);
  if(k.pattern==='stripe'||k.pattern==='cross')c.fillRect(topX-3,topY-2,6,35);
@@ -1260,7 +1340,10 @@ function paintModel(c,p,t,celebration=0,walk=null,showProp=1){
 }
 const modelFrames=12, illustrationCache=new Map();
 function illustration(p,element){
- let art=illustrationCache.get(p.id);
+ const kit=element.closest('#squad')&&state.unifiedKit&&squadTeams.has(state.squadTeam)?state.squadTeam:'';
+ const artKey=kit?p.id+'|'+kit:p.id;
+ if(kit)p={...p,kitTeam:kit};
+ let art=illustrationCache.get(artKey);
  if(!art){
   const atlas=document.createElement('canvas'),w=104,h=126;
   atlas.width=w*modelFrames;atlas.height=h;const c=atlas.getContext('2d');
@@ -1269,7 +1352,7 @@ function illustration(p,element){
    c.save();c.beginPath();c.rect(i*w,0,w,h);c.clip();c.translate(i*w+4,1);
    paintModel(c,p,2*Math.PI*i/modelFrames,pose);c.restore();
   }
-  art='url("'+atlas.toDataURL('image/png')+'")';illustrationCache.set(p.id,art);
+  art='url("'+atlas.toDataURL('image/png')+'")';illustrationCache.set(artKey,art);
   if(illustrationCache.size>90)illustrationCache.delete(illustrationCache.keys().next().value);
  }
  let strip=element.firstElementChild;
@@ -2739,7 +2822,7 @@ function squadCardHeading(p) {
  return '<span class="squadRating">'+overall(p)+'</span><span class="squadTier">'+p.tier+'</span>'+shineBadge(p);
 }
 function squadKit(p) {
- return '<span class="squadKit" aria-hidden="true">'+figure(p)+crest(p)+'</span>';
+ return '<span class="squadKit" aria-hidden="true">'+figure(p)+badgeForSquad(p)+'</span>';
 }
 function squadLabel(p) {
  return [p.name,p.zh,roles[p.role],p.tier,'综合评分 '+overall(p),canShine(p)?'闪耀 '+shineLevel(p):''].filter(Boolean).join(' · ');
@@ -2753,7 +2836,7 @@ function pitchName(name) {
 function benchCard(p,starting) {
  return `<button type="button" class="rosterCard squadCard" data-tier="${p.tier}" data-bench="${p.id}" draggable="true" aria-label="${esc(squadLabel(p)+(starting?' · 已首发':''))}" aria-pressed="${picked===p.id}">
   <span class="squadCardHead">${squadCardHeading(p)}</span>
-  <span class="kitStage benchPortrait"><span class="squadRole">${p.role}</span>${figure(p)}${crest(p)}</span>
+  <span class="kitStage benchPortrait"><span class="squadRole">${p.role}</span>${figure(p)}${badgeForSquad(p)}</span>
   <span class="benchIdentity"><b>${esc(p.name)}</b><span>${esc(p.zh)}</span></span>
   ${bars(p)}<span class="benchStatus">${roles[p.role]}${starting?'<i>首发</i>':''}</span>
  </button>`;
@@ -2779,21 +2862,25 @@ function putPlayer(id,index,x,y,serial){
  if(!id||!state.counts[id])return;
  transact(()=>{
   if(!state.counts[id])return false;
-  const arr=slots(),from=arr.findIndex(s=>s.id===id);
+  const arr=slots(),subs=reserveIds(arr);
+  const from=arr.findIndex(s=>sameFootballer(s.id,id)),reserve=subs.findIndex(other=>sameFootballer(other,id));
   if(index===null)index=from>=0?from:arr.findIndex(s=>!s.id);
   if(index<0){$('squadMsg').textContent='首发已满，点一名场上球员即可换人。';return false;}
   if(serial!=null){const p=by.get(id);if(!copiesOf(p).some(c=>c.serial===serial))return false;state.featured[playerName(p)]=serial;}
   if(from>=0&&from!==index)arr[from].id=arr[index].id;
+  if(reserve>=0)subs[reserve]=arr[index].id;
+  state.reserves=subs;
   arr[index].id=id;
   if(x!==undefined){arr[index].x=Math.max(7,Math.min(93,x));arr[index].y=Math.max(7,Math.min(93,y));}
   state.lineup=arr;picked=null;slotChoice=null;$('squadMsg').textContent='阵容已保存';
  });
 }
-function removePlayer(){if(!picked)return;transact(()=>{state.lineup=slots().map(s=>s.id===picked?{...s,id:null}:s);picked=null;slotChoice=null;$('squadMsg').textContent='已移回替补席';});}
+function removePlayer(){if(!picked)return;transact(()=>{state.lineup=slots().map(s=>s.id===picked?{...s,id:null}:s);picked=null;slotChoice=null;$('squadMsg').textContent='已移出首发';});}
 function pitchPoint(e){const r=$('pitch').getBoundingClientRect();return [(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100];}
 function renderSquad(){
  if($('squad').hidden)return;
  $('formation').value=state.formation;const arr=slots(),q=$('benchSearch').value.trim().toLowerCase();
+ renderSquadTeam(arr);
  $('squadCount').textContent=arr.filter(s=>s.id).length+' / 11';
  const rows=formations[state.formation]||formations['4-3-3'];
  const rowWidths=rows.flatMap(([,row])=>{
@@ -2869,6 +2956,102 @@ for(const t of [...tiers].reverse())$('benchTier').add(new Option(t,t));
 for(const [k,label] of Object.entries(roles))$('benchRole').add(new Option(label,k));
 $('formation').onchange=()=>changeFormation($('formation').value);
 $('benchTier').onchange=$('benchRole').onchange=renderSquad;
+const reserveLimit=12;
+function sameFootballer(id,other){
+ return Boolean(id&&other&&by.has(id)&&by.has(other)&&playerName(by.get(id))===playerName(by.get(other)));
+}
+function reserveIds(lineup=slots()){
+ const used=new Set(lineup.filter(s=>s.id).map(s=>playerName(by.get(s.id))));
+ return Array.from({length:reserveLimit},(_,i)=>{
+  const id=state.reserves?.[i],p=by.get(id);
+  if(!p||!state.counts[id]||used.has(playerName(p)))return null;
+  used.add(playerName(p));return id;
+ });
+}
+function teamRating(lineup,subs){
+ const total=ids=>ids.reduce((sum,id)=>sum+(id?overall(by.get(id)):0),0);
+ const first=total(lineup.map(s=>s.id)),reserve=total(subs);
+ return {first,reserve,value:(first*12+reserve*10)/10};
+}
+function badgeForSquad(p){
+ const team=state.unifiedKit&&squadTeams.get(state.squadTeam);
+ if(!team)return crest(p);
+ if(team.club&&(clubLogos[team.club]||extraClubIds[team.club])){
+  return crest({...p,id:'team-badge',club:team.club,zh:team.label});
+ }
+ return '<span class="clubCrest nationalMark" aria-label="'+esc(team.label)+'">'+esc(team.code||team.label.slice(0,2))+'</span>';
+}
+function moveToReserve(index,id){
+ if(!Number.isInteger(index)||index<0||index>=reserveLimit)return false;
+ const lineup=slots(),subs=reserveIds(lineup),old=subs[index];
+ if(id!==null){
+  if(!by.has(id)||!state.counts[id])return false;
+  const source=subs.findIndex(other=>sameFootballer(id,other));
+  const starter=lineup.find(s=>sameFootballer(id,s.id));
+  if(starter)starter.id=old;
+  else if(source>=0&&source!==index)subs[source]=old;
+ }
+ subs[index]=id;state.reserves=subs;state.lineup=lineup;return true;
+}
+let editingReserve=null;
+function fillReserveOptions(preferred){
+ const field=$('reserveSelect'),filter=$('reserveSearch').value.trim().toLowerCase();
+ const starters=slots(),subs=reserveIds(starters);
+ const options=displayEditions(players.filter(p=>state.counts[p.id]))
+  .filter(p=>!filter||[p.name,p.alias,p.zh,p.club,p.role,roles[p.role]].join(' ').toLowerCase().includes(filter))
+  .sort((a,b)=>overall(b)-overall(a)||a.name.localeCompare(b.name));
+ field.replaceChildren();
+ for(const p of options){
+  const starting=starters.some(s=>sameFootballer(p.id,s.id)),at=subs.findIndex(id=>sameFootballer(id,p.id));
+  const role=starting?' · 当前首发':at>=0?' · 替补 '+(at+1):'';
+  field.add(new Option(p.name+' · '+p.role+' · '+overall(p)+role,p.id));
+ }
+ if(preferred&&options.some(p=>p.id===preferred))field.value=preferred;
+ $('assignReserve').disabled=!field.value;
+ $('reserveHelp').textContent=field.value?'选择阵内球员时，两人交换席位。':filter?'没有匹配的球员。':'获得球员卡后即可安排替补。';
+ $('clearReserve').disabled=!subs[editingReserve];
+}
+function openReserve(index){
+ editingReserve=index;
+ $('reserveTitle').textContent='替补席 '+(index+1);
+ $('reserveSearch').value='';
+ fillReserveOptions(reserveIds()[index]);$('reserveDialog').showModal();
+}
+function commitReserve(id){
+ const index=editingReserve;
+ transact(()=>moveToReserve(index,id),()=>{
+  $('reserveDialog').close();picked=null;slotChoice=null;renderSquad();
+  $('squadMsg').textContent=id?'替补阵容已保存':'替补席位已腾出';
+  $('reserveGrid').querySelector('[data-reserve="'+index+'"]')?.focus({preventScroll:true});
+ });
+}
+function renderSquadTeam(lineup){
+ const subs=reserveIds(lineup),rating=teamRating(lineup,subs),team=squadTeams.get(state.squadTeam);
+ $('squadTeam').value=team?state.squadTeam:'';
+ $('teamKitButton').disabled=!team;
+ $('teamKitButton').textContent=team&&state.unifiedKit?'恢复原球衣':'全队换装';
+ $('teamKitButton').setAttribute('aria-pressed',String(Boolean(team&&state.unifiedKit)));
+ const shirt=$('squadShirt');
+ shirt.hidden=!team;
+ if(team){const [main,trim]=team.strip.split(' ');shirt.style.setProperty('--shirt',main);shirt.style.setProperty('--trim',trim);}
+ $('teamScore').textContent=String(rating.value);
+ $('scoreTerms').textContent='首发 '+rating.first+' × 1.2 ＋ 替补 '+rating.reserve;
+ $('reserveCount').textContent=subs.filter(Boolean).length+' / '+reserveLimit;
+ $('reserveGrid').innerHTML=subs.map((id,i)=>{
+  const p=by.get(id),label='替补 '+(i+1);
+  if(!p)return '<button class="reserveSlot empty" type="button" data-reserve="'+i+'" aria-label="'+label+'，选择球员"><span>'+label+'</span><b aria-hidden="true">＋</b></button>';
+  return '<button class="reserveSlot filled" type="button" data-reserve="'+i+'" aria-label="'+esc(label+'，'+squadLabel(p))+'"><span>'+label+' · '+p.role+'</span>'+figure(p)+'<b>'+esc(p.name)+'</b><small>'+overall(p)+' · '+p.tier+'</small></button>';
+ }).join('');
+}
+setupTeamPicker();
+$('squadTeam').onchange=e=>{const team=e.target.value;transact(()=>{state.squadTeam=squadTeams.has(team)?team:'';if(!state.squadTeam)state.unifiedKit=false;});};
+$('teamKitButton').onclick=()=>transact(()=>{if(!squadTeams.has(state.squadTeam))return false;state.unifiedKit=!state.unifiedKit;});
+$('reserveGrid').onclick=e=>{const slot=e.target.closest('[data-reserve]');if(slot)openReserve(Number(slot.dataset.reserve));};
+$('reserveSearch').oninput=()=>fillReserveOptions($('reserveSelect').value);
+$('reserveSelect').onchange=()=>{$('assignReserve').disabled=!$('reserveSelect').value;};
+$('assignReserve').onclick=()=>{if($('reserveSelect').value)commitReserve($('reserveSelect').value);};
+$('clearReserve').onclick=()=>commitReserve(null);
+
 const lookupCodes=new Map(players.filter(p=>p.code).map(p=>[p.code,p]));
 function redeem(){
  const code=$('giftCode').value.trim().toUpperCase(),issued=[];
@@ -2980,10 +3163,10 @@ function tradeStock(grade){
  const stock=[];
  for(const p of players){
   if(p.tier!==tiers[grade]||!state.counts[p.id])continue;
-  const selected=selectedCopy(p),starter=state.lineup.some(slot=>slot?.id===p.id);
-  copiesOf(p).forEach((c,i)=>stock.push({p,c,i,starter:starter&&c===selected,display:c===selected}));
+  const selected=selectedCopy(p),starter=state.lineup.some(slot=>slot?.id===p.id),sub=state.reserves?.includes(p.id);
+  copiesOf(p).forEach((c,i)=>stock.push({p,c,i,starter:starter&&c===selected,sub:sub&&c===selected,display:c===selected}));
  }
- return stock.sort((a,b)=>Number(a.starter)-Number(b.starter)||copyLevel(a.c)-copyLevel(b.c)||Number(a.display)-Number(b.display)||a.p.ovr-b.p.ovr||a.c.serial-b.c.serial);
+ return stock.sort((a,b)=>Number(a.starter)-Number(b.starter)||Number(Boolean(a.sub))-Number(Boolean(b.sub))||copyLevel(a.c)-copyLevel(b.c)||Number(a.display)-Number(b.display)||a.p.ovr-b.p.ovr||a.c.serial-b.c.serial);
 }
 function tradeGrade(){return Number($('tradeTier').value);}
 function exchangeTargets(grade,query){
@@ -3007,12 +3190,12 @@ function renderTradeTarget(){
 }
 let tradeRows=new Map();
 function updateTradeSummary(){
- const grade=tradeGrade();let starters=0,trained=0;
+ const grade=tradeGrade();let starters=0,substitutes=0,trained=0;
  for(const row of tradeRows.values())for(const v of row)if(tradePicked.has(v.c.serial)){
-  if(v.starter)starters++;
+  if(v.starter)starters++;if(v.sub)substitutes++;
   if(copyLevel(v.c)>1)trained++;
  }
- $('tradeSummary').textContent='已选 '+tradePicked.size+' / '+tradeCosts[grade]+' 张 '+tiers[grade]+(starters?' · 含 '+starters+' 张首发':'')+(trained?' · 含 '+trained+' 张已培养卡':'');
+ $('tradeSummary').textContent='已选 '+tradePicked.size+' / '+tradeCosts[grade]+' 张 '+tiers[grade]+(starters?' · 含 '+starters+' 张首发':'')+(substitutes?' · 含 '+substitutes+' 张替补':'')+(trained?' · 含 '+trained+' 张已培养卡':'');
  $('tradeConfirm').disabled=!$('tradeTarget').value||tradePicked.size!==tradeCosts[grade];
 }
 function renderTradeStock(){
@@ -3030,7 +3213,7 @@ function renderTradeStock(){
   const unique=canShine(p),label=p.name+' · '+p.zh;
   const info=unique?copyCaption(p,v.c,v.i):p.tier+' · 可用 '+row.length+' 张';
   const input=unique?'<input type="checkbox" '+(n?'checked':''):'<input type="number" inputmode="numeric" min="0" max="'+Math.min(row.length,tradeCosts[grade])+'" value="'+n+'"';
-  return '<label class="tradeRow"><span>'+esc(p.name)+'<small>'+esc(info)+(row.some(x=>x.starter)?' · 含首发':'')+'</small></span>'+input+' data-material="'+esc(key)+'" aria-label="'+esc(label)+'"></label>';
+  return '<label class="tradeRow"><span>'+esc(p.name)+'<small>'+esc(info)+(row.some(x=>x.starter)?' · 含首发':'')+(row.some(x=>x.sub)?' · 含替补':'')+'</small></span>'+input+' data-material="'+esc(key)+'" aria-label="'+esc(label)+'"></label>';
  }).join('')||'<p>尚未持有 '+tiers[grade]+' 材料卡。</p>';
  $('tradeAuto').disabled=!stock.length;updateTradeSummary();
 }
