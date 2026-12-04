@@ -66,7 +66,7 @@
       for (const card of copiesOf(p)) {
         const role = active !== card ? '' : state.lineup.some(slot => slot?.id === id) ? '首发' : state.reserves?.includes(id) ? '替补' : '';
         options.push({id, serial:card.serial, role, grade:tiers.indexOf(p.tier), level:copyLevel(card),
-          label:[p.name, p.tier, copyCaption(p, card), role].filter(Boolean).join(' · ')});
+          label:[displayPlayerName(p), p.tier, copyCaption(p, card), role].filter(Boolean).join(' · ')});
       }
     }
     return options.sort((a,b) => Boolean(a.role) - Boolean(b.role) || a.grade - b.grade || a.level - b.level || a.serial - b.serial);
@@ -78,7 +78,7 @@
       if (!card || P.energy(stats()).percent === 100) { refresh(); return false; }
       removeCopies([{p:player, c:card}]);
       delete stats().staminaFullAt;
-      return player.name;
+      return displayPlayerName(player);
     }, done);
   }
   P.host = {stats, shoot, claim, recover, recoveryCards,
