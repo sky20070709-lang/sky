@@ -3047,7 +3047,10 @@ function preview(){
  stopEntrance($('playerCard'));stopCard();activePlayer=null;$('copyManager').hidden=true;
  $('playerCard').innerHTML='<p>本期卡池暂无此位置与稀有度的球员。</p>';
 }
-function tab(view){const name=view===true?'album':view===false?'home':view;for(const id of ['home','album','squad']){$(id).hidden=id!==name;$(id+'Btn').setAttribute('aria-pressed',String(id===name));}render();}
+function tab(view){const name=view===true?'album':view===false?'home':view;for(const id of ['home','album','squad']){$(id).hidden=id!==name;$(id+'Btn').setAttribute('aria-pressed',String(id===name));}
+ window.MinePenalty?.navigate?.(name);
+ render();
+}
 $('homeBtn').onclick=()=>tab('home');$('albumBtn').onclick=()=>tab('album');$('squadBtn').onclick=()=>tab('squad');$('emptyRack').onclick=market;
 $('oddsBtn').onclick=()=>$('oddsDialog').showModal();
 $('marketBtn').onclick=market;$('rulesBtn').onclick=()=>$('rules').showModal();
@@ -3604,4 +3607,14 @@ $('tradeConfirm').onclick=()=>{
 };
 
 restore();tab(false);
-</script></html>
+</script>
+<link rel="stylesheet" href="./penalty/field.css">
+<script src="./penalty/rules.js"></script>
+<script src="./penalty/keeper.js"></script>
+<script src="./penalty/contact.js"></script>
+<script src="./penalty/flight.js"></script>
+<script src="./penalty/pitch.js"></script>
+<script src="./penalty/host.js"></script>
+<script src="./penalty/view.js"></script>
+<script src="./penalty/game.js"></script>
+</html>

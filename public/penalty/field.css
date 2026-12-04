@@ -1,0 +1,61 @@
+#penalty {
+  --ink:#153e34; --muted:#53655a; --line:#c9cbb7; --paper:#fcf9ed;
+  margin:16px 0; color:var(--ink); background:var(--paper); border:1px solid #b7bba6;
+  border-radius:15px; overflow:hidden; box-shadow:0 5px 0 #9a9c7d24;
+}
+#penalty[hidden], #penalty [hidden] { display:none }
+#penalty button { cursor:pointer; font:inherit }
+#penalty button:disabled { cursor:default; opacity:.53 }
+#penalty :focus-visible { outline:3px solid #227d8a; outline-offset:3px }
+.pk-header,.pk-title,.pk-score,.pk-score div,.pk-actions { display:flex; align-items:center }
+.pk-header { justify-content:space-between; padding:16px clamp(14px,3vw,28px); gap:12px; border-bottom:1px solid var(--line); background:#f3f1df }
+.pk-title { gap:12px }
+.pk-emblem { display:grid; place-items:center; width:42px; height:46px; padding-bottom:2px; color:#fff5cd; background:#1c5644; font:26px Georgia,serif; clip-path:polygon(0 0,100% 0,100% 70%,50% 100%,0 70%) }
+#pkTitle { font:800 clamp(1.48rem,3.5vw,2.3rem)/1.12 "Songti SC","STSong",Georgia,serif; letter-spacing:.045em; margin:0; color:#1b4639 }
+.pk-score { margin:0; border:1px solid #a6b5a0; border-radius:6px; background:#e5e9d7; font-size:.83rem }
+.pk-score div { flex-direction:column; padding:5px 16px; line-height:1.1; gap:4px }
+.pk-score div+div { border-left:1px solid #b6c1ae }
+.pk-score dt { color:#41594a }
+.pk-score dd { margin:0; font:700 1.55rem/1 ui-monospace,Menlo,monospace; font-variant-numeric:tabular-nums }
+.pk-grid { display:grid; grid-template-columns:minmax(0,2.25fr) minmax(216px,1fr); gap:clamp(14px,2.3vw,24px); padding:clamp(14px,2.6vw,27px); align-items:start }
+.pk-field { overflow:hidden; min-width:0; border:1px solid #214b41; border-radius:8px; background:#143c34 }
+#pkPitch { width:100%; height:auto; display:block; cursor:crosshair; touch-action:pan-y; aspect-ratio:800/426 }
+#pkComment { margin:0; padding:11px 13px 12px; border-top:1px solid #568574; color:#fcf6db; font-size:.91rem; line-height:1.55; min-height:46px }
+.pk-side { display:grid; gap:13px; min-width:0 }
+.pk-energy { display:grid; grid-template-columns:minmax(0,1fr) auto; padding-bottom:12px; border-bottom:1px solid var(--line); align-items:center; gap:6px 9px }
+.pk-energy label,.pk-range { font-weight:700 }
+#pkPercent,.pk-range output { font:700 .9rem ui-monospace,Menlo,monospace; font-variant-numeric:tabular-nums; color:#496040 }
+#pkPercent { text-align:right }
+#pkEnergy { --fill:#39825c; grid-column:1/-1; display:block; width:100%; height:8px; border:none; appearance:none; border-radius:5px; overflow:hidden; background:#dbdecc }
+#pkEnergy[data-level="low"] { --fill:#ae741e } #pkEnergy[data-level="tired"] { --fill:#ad533a }
+#pkEnergy::-webkit-progress-bar { background:#dbdecc } #pkEnergy::-webkit-progress-value { background:var(--fill) } #pkEnergy::-moz-progress-bar { background:var(--fill) }
+#pkTimer,#pkSpread { font-size:.82rem; color:var(--muted); line-height:1.5 }
+#penalty #pkRest { justify-self:end; color:#245f48; text-decoration:underline; text-underline-offset:3px; font-size:.87rem; min-height:30px; padding:4px; background:transparent; border:none; box-shadow:none }
+#pkControls { display:grid; grid-template-columns:1fr; gap:2px }
+.pk-range { display:flex; justify-content:space-between; align-items:baseline; gap:8px }
+#pkControls input { width:100%; min-height:30px; margin:0 0 5px; padding:0; accent-color:#226247; cursor:pointer; direction:ltr }
+#pkSpread { margin:1px 0 10px }
+#penalty .pk-action { display:block; width:100%; min-height:43px; background:#20513f; color:#fff7df; border:1px solid #174333; border-radius:7px; font-weight:700; box-shadow:0 2px 0 #163c30 }
+#penalty .pk-action:hover:enabled { background:#286a50 }
+#pkPrize { text-align:center; display:grid; justify-items:center; gap:7px; padding:7px 14px 12px; border:1px solid #c5b27e; background:#f6edcc; border-radius:7px }
+#pkPrize h2 { margin:0; font-size:1rem } #pkPrize .rackArt { position:relative; display:block; width:65px; height:84px; filter:drop-shadow(0 2px 2px #71572a55) }
+#pkPack { color:#644d1d; font-size:.95rem }
+.pk-guide { margin:0 clamp(14px,2.6vw,27px) 15px; border-top:1px solid var(--line); font-size:.9rem; color:#415449 }
+.pk-guide summary { font-weight:650; padding:12px 0 2px; cursor:pointer }
+.pk-guide p { margin:9px 0 0; line-height:1.65 }
+#pkDialog { width:min(420px,92vw); color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:21px }
+#pkDialog::backdrop { background:#10261dc4 } #pkDialog h2 { margin:0 0 14px }
+#pkDialog select { display:block; width:100%; margin-top:7px; font-size:1rem }
+#pkConfirmNote { min-height:1.5em; color:var(--muted); font-size:.93rem }
+.pk-actions { justify-content:flex-end; gap:9px } #penalty .pk-actions button { min-height:41px; width:auto; padding:7px 13px }
+@media(max-width:680px) {
+  .pk-grid { grid-template-columns:minmax(0,1fr) } .pk-side { gap:10px } .pk-energy { padding-bottom:8px }
+  #pkControls { grid-template-columns:1fr 1fr; column-gap:16px } #pkControls .pk-range { grid-row:1 } #pkControls input { grid-row:2 }
+  #pkSpread,#pkKick { grid-column:1/-1 } #pkControls input { margin-bottom:1px } #pkSpread { margin-bottom:7px }
+}
+@media(max-width:540px) {
+  nav:has(#penaltyBtn) { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
+  nav:has(#penaltyBtn) button:nth-child(n) { grid-column:auto }
+  .pk-header { padding:10px 12px } .pk-title { gap:7px } .pk-score div { padding:4px 10px }
+  .pk-emblem { width:32px; height:37px; font-size:21px } .pk-grid { padding:10px; gap:12px } #pkComment { padding:8px 10px; min-height:39px }
+}
