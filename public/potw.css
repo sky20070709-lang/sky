@@ -9,8 +9,10 @@
   --card-text:#fff9e9; --potw-mid:#ce9b41; --potw-bright:#fff0a9;
   --potw-band:linear-gradient(115deg,transparent 30%,#ff759d73 40%,#ffce77a1 44%,#faf6b9de 47%,#afffebb8 50%,#94c8ffa1 53%,#d7a0ff91 56%,transparent 66%);
 }
+/* Reserve tiles need a containing block for the foil. Pitch slots own their positioning. */
+.reserveSlot[data-potw] { position:relative }
 :is(#owned .mini,#detail .card,#reveal .card,#squad .squadCard,.receiptCard,.reserveSlot)[data-potw] {
-  position:relative; isolation:isolate; overflow:hidden; color:var(--card-text); border-color:var(--card-metal);
+  isolation:isolate; overflow:hidden; color:var(--card-text); border-color:var(--card-metal);
   background:linear-gradient(124deg,transparent 58%,#fff1 58.3%,transparent 59%,transparent 69%,#fff2 69.4%,transparent 70%),
     linear-gradient(145deg,var(--potw-mid),var(--card-base) 28%,var(--card-deep) 65%,var(--card-base));
   box-shadow:inset 0 0 0 1px var(--potw-mid),0 3px 12px #1417225c;

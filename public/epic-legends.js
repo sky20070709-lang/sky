@@ -22,6 +22,17 @@ window.MineEpicExpansion = (() => {
     {key:'inzaghi', name:'Filippo Inzaghi', short:'F. Inzaghi', cn:'因扎吉', aka:'菲利波·因扎吉 大因扎吉 皮波 Pippo AC米兰', club:'Milan', clubZh:'AC米兰', league:'SA', country:'意大利', strip:'#f6f4ee #a32433 #f5f2ec trim', pos:'FW', role:'ST', year:1973, height:181, look:[9,2,1], hair:'long', fc:90, stats:[79,91,69,83,36,65,80,74], celebration:'冲向角旗，张臂大喊'},
     {key:'nesta', name:'Alessandro Nesta', short:'Nesta', cn:'内斯塔', aka:'亚历山德罗·内斯塔 尼斯达 AC米兰', club:'Milan', clubZh:'AC米兰', league:'SA', country:'意大利', pos:'DF', role:'CB', year:1976, height:187, look:[13,2,0], hair:'band', fc:89, stats:[76,44,63,70,92,85,72,78], celebration:'转向看台，竖起拇指'},
     {key:'cafu', name:'Cafu', short:'Cafu', cn:'卡福', aka:'卡富 马科斯·埃万热利斯塔 2002 巴西', country:'巴西', team:'BRA', pos:'DF', role:'RB', year:1970, height:176, look:[2,5,0], hair:'short', fc:91, stats:[90,56,84,85,88,83,91,92], celebration:'迈上领奖台，高举大力神杯'}
+,
+    {key:'platini', name:'Michel Platini', short:'Platini', cn:'普拉蒂尼', aka:'米歇尔·普拉蒂尼 1984', edition:'1984 法国队长', team:'FRA', country:'法国', pos:'MF', role:'AM', year:1955, height:179, look:[10,2,0], hair:'curly', fc:93, stats:[83,94,95,94,51,70,86,86], celebration:'双手托起德劳内杯'},
+    {key:'wang-yudong', name:'Wang Yudong', short:'Wang Yudong', cn:'王钰栋', aka:'王玉栋 中国 国足 Yudong Wang', edition:'中国国家队精选', team:'CHN', country:'中国', pos:'FW', role:'LW', year:2006, height:183, look:[10,2,0], hair:'short', fc:88, stats:[91,85,78,90,35,75,94,83], celebration:'屈膝摆臂，连续震胸'},
+    {key:'zidane', name:'Zinedine Zidane', short:'Zidane', cn:'齐达内', aka:'齐丹 齐内丁·齐达内 1998', edition:'1998 法国', team:'FRA', country:'法国', pos:'MF', role:'AM', year:1972, height:185, look:[10,2,1], hair:'receding', fc:96, stats:[84,91,96,97,72,86,85,89], celebration:'转身张臂奔跑'},
+    {key:'messi-19', name:'Lionel Messi', short:'Messi (19)', cn:'梅西', compact:'梅西（19岁）', aka:'里奥·梅西 巴萨 巴塞罗那 19岁 长发 2006/07', edition:'19岁 · 2006/07 巴塞罗那', club:'Barcelona', clubZh:'巴塞罗那', league:'LL', country:'阿根廷', strip:'#173c80 #a8243e #172f65 stripes', pos:'FW', role:'RW', year:1987, height:170, look:[19,2,1], hair:'long', fc:93, stats:[95,89,85,97,31,67,98,82], celebration:'仰头，双食指指天'},
+    {key:'cr7-madrid', name:'Cristiano Ronaldo', short:'C. Ronaldo (RMA)', cn:'C罗', compact:'C罗（皇马）', aka:'克里斯蒂亚诺·罗纳尔多 皇马 皇家马德里 CR7 C 罗', edition:'皇马7号精选', club:'Real Madrid', clubZh:'皇家马德里', league:'LL', country:'葡萄牙', pos:'FW', role:'LW', year:1985, height:187, look:[7,3,0], hair:'fade', fc:96, stats:[95,98,86,94,39,88,94,93], celebration:'小跑起跳、转身落地 SIUU'},
+    {key:'beckham', name:'David Beckham', short:'Beckham', cn:'贝克汉姆', aka:'大卫·贝克汉姆 曼联 小贝', edition:'曼联7号精选', club:'Manchester Utd', clubZh:'曼联', league:'PL', country:'英格兰', pos:'MF', role:'RM', year:1975, height:183, look:[7,1,3], hair:'part', fc:92, stats:[80,87,96,86,69,80,82,94], celebration:'缓步举起双臂'},
+    {key:'drogba', name:'Didier Drogba', short:'Drogba', cn:'德罗巴', aka:'迪迪埃·德罗巴 切尔西 魔兽', edition:'切尔西精选', club:'Chelsea', clubZh:'切尔西', league:'PL', country:'科特迪瓦', pos:'FW', role:'ST', year:1978, height:189, look:[11,6,0], hair:'band', fc:91, stats:[86,93,78,85,47,94,84,88], celebration:'张臂滑跪，双手扫向身侧'},
+    {key:'rummenigge', name:'Karl-Heinz Rummenigge', short:'Rummenigge', cn:'鲁梅尼格', aka:'卡尔-海因茨·鲁梅尼格 拜仁 1984', edition:'拜仁队长精选', club:'Bayern Munich', clubZh:'拜仁慕尼黑', league:'BL', country:'德国', pos:'FW', role:'SS', year:1955, height:182, look:[11,1,4], hair:'part', fc:93, stats:[92,95,84,92,46,86,94,88], celebration:'托起金色德国杯向看台致意'},
+    {key:'varane', name:'Raphaël Varane', short:'Varane', cn:'瓦拉内', aka:'拉斐尔·瓦拉内 瓦拉尼 皇马', edition:'皇马中卫精选', club:'Real Madrid', clubZh:'皇家马德里', league:'LL', country:'法国', pos:'DF', role:'CB', year:1993, height:191, look:[5,4,0], hair:'tightCurl', fc:90, stats:[86,49,74,72,93,87,84,84], celebration:'冲向场边，张臂迎接队友'},
+    {key:'bale', name:'Gareth Bale', short:'Bale', cn:'贝尔', aka:'加雷斯·贝尔 皇马 大圣', edition:'2018 欧冠决赛 · 皇马', club:'Real Madrid', clubZh:'皇家马德里', league:'LL', country:'威尔士', pos:'FW', role:'RW', year:1989, height:185, look:[11,1,1], hair:'bun', fc:93, stats:[96,93,88,91,60,87,95,86], celebration:'胸前双手比心'}
   ];
   const kits = Object.fromEntries(entries.filter(e => e.strip).map(e => [e.key,e.strip]));
   const cards = entries.map(e => {
@@ -38,6 +49,15 @@ window.MineEpicExpansion = (() => {
   });
   const names = entries.map(e => ['epic-' + e.key, [e.cn,e.compact || e.cn]]);
   const gestures = {
+    platini:[[0,-6,11,6,11],[.28,-6,4,6,4],[.63,-6,-13,6,-13],[1,-5,-23,5,-23]],
+    'wang-yudong':[[0,-14,14,14,14],[.22,-20,7,19,6],[.42,-14,8,14,7],[.57,-21,5,21,4],[.73,-14,8,14,7],[1,-18,9,18,9]],
+    zidane:[[0,-15,13,12,11],[.35,-25,-1,17,3],[.66,-30,-5,27,-2],[1,-30,-3,30,-6]],
+    'messi-19':[[0,-12,14,13,14],[.33,-14,1,16,1],[.67,-13,-13,15,-16],[1,-12,-23,14,-24]],
+    beckham:[[0,-13,17,14,17],[.32,-23,1,24,1],[.70,-23,-16,23,-16],[1,-17,-24,18,-24]],
+    drogba:[[0,-14,16,13,16],[.26,-15,5,16,3],[.55,-29,-3,29,-3],[.82,-22,11,22,10],[1,-19,14,19,13]],
+    rummenigge:[[0,-8,10,7,10],[.36,-8,1,8,1],[.64,-7,-10,7,-10],[1,-7,-18,7,-18]],
+    varane:[[0,-13,15,15,10],[.29,-20,4,19,-4],[.66,-26,-3,27,-8],[1,-26,0,27,-4]],
+    bale:[[0,-13,15,13,15],[.28,-16,8,16,8],[.64,-6,8,6,8],[1,-4.7,7,4.7,7]],
     gullit:[[0,-13,16,15,14],[.28,-18,5,19,-7],[.54,-20,12,16,-29],[1,-17,11,15,-28]],
     kaka:[[0,-13,15,13,15],[.3,-15,4,15,4],[.66,-15,-22,15,-22],[1,-13,-26,13,-26]],
     r9:[[0,-13,14,14,14],[.3,-18,8,18,-10],[.55,-17,12,19,-22],[.72,-16,11,13,-23],[.87,-17,12,20,-22],[1,-15,10,16,-24]],
@@ -58,17 +78,17 @@ window.MineEpicExpansion = (() => {
     nesta:[[0,-15,17,14,15],[.27,-18,13,16,8],[.6,-18,12,19,-4],[1,-17,14,19,-5]],
     cafu:[[0,-5,9,5,9],[.32,-5,6,5,6],[.53,-5,-4,5,-4],[.79,-5,-21,5,-21],[1,-5,-26,5,-26]]
   };
-  const actions = {'roberto-carlos':'flankCross',cafu:'flankCross',ronaldinho:'doubleDribble',neymar:'doubleDribble',hazard:'doubleDribble',henry:'dribble'};
+  const actions = {bale:'bicycle','messi-19':'doubleDribble','cr7-madrid':'dribble','roberto-carlos':'flankCross',cafu:'flankCross',ronaldinho:'doubleDribble',neymar:'doubleDribble',hazard:'doubleDribble',henry:'dribble'};
 
   function slide(key, progress) {
-    return ['henry','hazard','thuram','debruyne-2223'].includes(key) ? ramp(progress,.13,.63) : 0;
+    return ['henry','hazard','drogba','thuram','debruyne-2223'].includes(key) ? ramp(progress,.13,.63) : 0;
   }
   function finish(c,p,u,floor,scale) {
     const key=p.legendKey;
     if (!(key in gestures)) return false;
     const progress=ramp(u,0,.9), pulse=Math.sin(2*Math.PI*u);
     let x=160, y=floor, sway=0;
-    if (key==='henry' || key==='hazard') x-=49*(1-ramp(u,0,.70));
+    if (key==='henry' || key==='hazard' || key==='drogba') x-=49*(1-ramp(u,0,.70));
     if (key==='gullit') {x-=24*(1-ramp(u,0,.68)); y-=13*Math.sin(Math.PI*ramp(u,.12,.62));}
     if (key==='r9') x-=26*(1-ramp(u,0,.7));
     if (key==='ronaldinho') sway=5*Math.sin(4*Math.PI*u)*(1-ramp(u,.78,1));
@@ -86,6 +106,14 @@ window.MineEpicExpansion = (() => {
         c.beginPath();c.moveTo(182,floor);c.lineTo(182,floor-33);c.stroke();
         c.fillStyle='#b63839';c.beginPath();c.moveTo(182,floor-33);c.lineTo(193,floor-29);c.lineTo(182,floor-25);c.fill();c.restore();
       }
+    }
+    if (key==='zidane' || key==='varane' || key==='beckham') {
+      const walk=key==='beckham', stride=ramp(u,0,walk?.74:.65);
+      running=(walk?.38:.92)*(1-ramp(u,.40,.72));
+      phase=(walk?3:5)*Math.PI*stride;
+      x-=(walk?26:key==='varane'?71:56)*(1-stride);
+      bob=-2.3*Math.abs(Math.sin(phase))*running;
+      sway=key==='zidane'?-4*Math.sin(stride*Math.PI):0;
     }
     if (key==='thuram') sway=-2.5*ramp(u,.22,.75);
     if (key==='debruyne-2223') x-=27*(1-ramp(u,.03,.57));
@@ -213,11 +241,23 @@ window.MineEpicExpansion = (() => {
     }
     for (const {w:[x,y],i} of arms) {
       if(key==='kaka' || (key==='r9' && i===1)) finger(x,y-1,key==='r9'?1.8*Math.sin(t*3):i*.65,-5.1);
-      if(key==='debruyne-2223') finger(x,y-1,i*.7,-5.7);
+      if(key==='debruyne-2223'||key==='messi-19') finger(x,y-1,i*.7,-5.7);
       if(key==='thuram' && i===1) finger(x,y,-4.1,-1.1);
       if(key==='nesta' && i===1) finger(x-1.1,y,-.4,-5.4);
       if(key==='ronaldinho') {finger(x-1.55*i,y,-3*i,-2.8);finger(x+1.45*i,y,3*i,-4);}
       if(key==='neymar') for(let j=0;j<4;j++) finger(x+i*(j-1.5)*1.05,y-1,i*(j-1)*.73,-(j===1?4.3:3.25));
+    }
+    if(key==='bale') {
+      const [left,right]=arms.map(a=>a.w);
+      const mid=[(left[0]+right[0])/2,(left[1]+right[1])/2];
+      c.globalAlpha*=ramp(u,.64,.94);
+      for(const [hand,side] of [[left,-1],[right,1]]) {
+        for(const [colour,width] of [['#624a3c',2.3],[k.skin,1.5]]) {
+          c.strokeStyle=colour;c.lineWidth=width;c.beginPath();c.moveTo(...hand);
+          c.quadraticCurveTo(mid[0]+side*3.2,mid[1]-6,mid[0],mid[1]-2.4);
+          c.moveTo(...hand);c.lineTo(mid[0],mid[1]+3);c.stroke();
+        }
+      }
     }
     if(['neymar','pepe','vandijk-1819','inzaghi','maldini'].includes(key)) {
       c.fillStyle='#5e3033';c.beginPath();c.ellipse(hx+.4,hy+5.2,['pepe','maldini','inzaghi'].includes(key)?3:2.2,['pepe','maldini','inzaghi'].includes(key)?2.7:1.4,0,0,2*Math.PI);c.fill();

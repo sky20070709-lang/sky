@@ -60,16 +60,20 @@ const Potw = (() => {
     if (spent.length !== 2) return null;
     const edition = by.get(editionId(p));
     const all = [{p, c: target}, ...spent];
-    const equipped = new Set(all.filter(item => selectedCopy(item.p)?.serial === item.c.serial).map(item => item.p.id));
-    const starter = state.lineup.find(slot => equipped.has(slot?.id));
-    const reserve = state.reserves?.findIndex(id => equipped.has(id)) ?? -1;
+    const assignments = [state,...parkedSquads()].map(roster => {
+      const equipped = new Set(all.filter(item => selectedCopy(item.p,roster)?.serial === item.c.serial).map(item => item.p.id));
+      const starter = roster.lineup.find(slot => equipped.has(slot?.id));
+      const reserve = roster.reserves?.findIndex(id => equipped.has(id)) ?? -1;
+      return {roster,starter,reserve};
+    });
     removeCopies(all);
     (state.cards[edition.id] ??= []).push(target);
     state.counts[edition.id] = state.cards[edition.id].length;
-    if (starter || reserve >= 0) {
-      state.squadCopies[edition.id] = serial;
+    for (const {roster,starter,reserve} of assignments) {
+      if (!starter && reserve < 0) continue;
+      roster.squadCopies[edition.id] = serial;
       if (starter) starter.id = edition.id;
-      if (reserve >= 0) state.reserves[reserve] = edition.id;
+      if (reserve >= 0) roster.reserves[reserve] = edition.id;
     }
     return withCopy(edition, target);
   }
