@@ -1,0 +1,61 @@
+/* Separate metal finishes, with the same layout and legibility as the source editions. */
+[data-potw="silver"] {
+  --card-base:#657583; --card-deep:#28323c; --card-metal:#d8e4eb; --card-light:#eef6fd;
+  --card-text:#f7fbff; --potw-mid:#8697a6; --potw-bright:#e8f5ff;
+  --potw-band:linear-gradient(115deg,transparent 32%,#e9f4ff15 40%,#d4e4f19c 46%,white 49%,#d1e3f2a6 52%,#afc2d029 57%,transparent 64%);
+}
+[data-potw="gold"] {
+  --card-base:#967034; --card-deep:#423018; --card-metal:#f8d378; --card-light:#fff1bf;
+  --card-text:#fff9e9; --potw-mid:#ce9b41; --potw-bright:#fff0a9;
+  --potw-band:linear-gradient(115deg,transparent 30%,#ff759d73 40%,#ffce77a1 44%,#faf6b9de 47%,#afffebb8 50%,#94c8ffa1 53%,#d7a0ff91 56%,transparent 66%);
+}
+:is(#owned .mini,#detail .card,#reveal .card,#squad .squadCard,.receiptCard,.reserveSlot)[data-potw] {
+  position:relative; isolation:isolate; overflow:hidden; color:var(--card-text); border-color:var(--card-metal);
+  background:linear-gradient(124deg,transparent 58%,#fff1 58.3%,transparent 59%,transparent 69%,#fff2 69.4%,transparent 70%),
+    linear-gradient(145deg,var(--potw-mid),var(--card-base) 28%,var(--card-deep) 65%,var(--card-base));
+  box-shadow:inset 0 0 0 1px var(--potw-mid),0 3px 12px #1417225c;
+}
+[data-potw] :is(.idleField,.galleryArt,.kitStage) {
+  background:radial-gradient(ellipse at 50% 90%,var(--potw-bright),transparent 57%),
+    repeating-linear-gradient(128deg,transparent 0 18px,#fff2 19px,transparent 20px 34px),
+    linear-gradient(145deg,var(--card-base),var(--card-deep) 70%);
+}
+[data-potw]::after {
+  content:""; position:absolute; inset:0; z-index:4; border-radius:inherit; pointer-events:none;
+  background:var(--potw-band); background-size:260% 100%; opacity:.42;
+  animation:potwFoil 5.6s ease-in-out infinite;
+}
+[data-potw] .shineBadge { --shine-ink:var(--card-light); --shine-base:var(--card-deep); --shine-rim:var(--card-metal) }
+.card[data-potw] .tag { color:var(--card-light); border-color:var(--card-metal) }
+#potwFusion {grid-column:1/-1; min-width:0; margin:6px 0 0; padding:8px 10px; border:1px solid #acaa95; border-radius:7px}
+#potwFusion legend {font-weight:750; padding:0 4px}
+#potwFusion label {display:block; margin:3px 0}
+#potwPromote {margin-top:6px}
+#potwHint {display:block; margin-top:5px}
+#potwPreviewStep {display:block; margin:7px auto}
+[data-potw-stage="original"] article.card {cursor:pointer}
+.potwTurn {
+  display:grid; position:relative; isolation:isolate; width:min(320px,100%); margin:5px auto;
+  animation:potwSpin var(--potw-duration) both;
+}
+#reveal .potwTurn {width:min(336px,92%); margin:auto; flex:none}
+:is(#detail,#reveal) .potwTurn > article.card {grid-area:1/1; width:100%; max-width:none; margin:0; pointer-events:none}
+.potwTurn > article:last-child {animation:potwDevelop var(--potw-duration) both}
+.potwTurn::after {
+  position:absolute; content:""; inset:0; z-index:5; pointer-events:none; border-radius:12px;
+  background:linear-gradient(112deg,transparent 22%,#f29ed278,#ffedbceb,#b6ffe6d1,#b5c5ffbd,transparent 76%);
+  background-size:250% 100%; animation:potwSpectrum var(--potw-duration) both;
+}
+@keyframes potwFoil {0%,15% {background-position:100% 0} 75%,100% {background-position:0% 0}}
+@keyframes potwSpin {
+  0% {transform:perspective(950px) rotateY(0)}
+  38% {transform:perspective(950px) rotateY(278deg) scale(.91)}
+  63% {transform:perspective(950px) rotateY(365deg) scale(1.02)}
+  100% {transform:perspective(950px) rotateY(360deg)}
+}
+@keyframes potwDevelop {0%,36% {opacity:0} 67% {opacity:.38} 100% {opacity:1}}
+@keyframes potwSpectrum {0% {opacity:0;background-position:100% 0} 33% {opacity:.88} 63% {opacity:.4} 100% {opacity:0;background-position:0 0}}
+@media (prefers-reduced-motion: reduce) {
+  [data-potw]::after {animation:none; opacity:.16; background-position:50% 0}
+  .potwTurn,.potwTurn::after,.potwTurn > article {animation:none}
+}
