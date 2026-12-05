@@ -46,7 +46,7 @@
         record.streak=0;
       }
       return shot;
-    }, done);
+    }, done, 'penalty_kick');
   }
   function claim(ticket, done, refresh) {
     transact(() => {
